@@ -674,6 +674,12 @@
         Хуульчид
         <span class="nav-badge" id="navTeamBadge">0</span>
       </button>
+      <button class="nav-item" onclick="showTab('homepage', this)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 7L8 2l6 5v6.5a.5.5 0 01-.5.5H10v-4H6v4H2.5a.5.5 0 01-.5-.5V7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        Нүүр хуудас
+      </button>
 
       <div class="nav-section">Вэб сайт</div>
       <a class="nav-item" href="../index.html" target="_blank">
@@ -807,6 +813,12 @@
             </svg>
             Хуульч удирдах
           </div>
+          <div class="quick-card" onclick="showTab('homepage', document.querySelector('.nav-item:nth-child(4)'))">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 7L8 2l6 5v6.5a.5.5 0 01-.5.5H10v-4H6v4H2.5a.5.5 0 01-.5-.5V7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            Нүүр хуудас засах
+          </div>
         </div>
 
         <!-- Recent News -->
@@ -862,6 +874,203 @@
             </thead>
             <tbody id="newsTable"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- ===== HOMEPAGE TAB ===== -->
+      <div class="tab-pane" id="tab-homepage">
+
+        <!-- Hero section -->
+        <div class="table-card" style="margin-bottom:20px">
+          <div class="table-toolbar">
+            <div>
+              <div class="section-title">Баатар хэсэг (Hero)</div>
+              <div class="section-subtitle">Нүүр хуудсын эхний харагдах агуулга</div>
+            </div>
+          </div>
+          <div style="padding:20px">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Дэд гарчиг (Англи)</label>
+                <input class="form-input" id="hp-eyebrow-en" placeholder="Ulaanbaatar · Mongolia · Est. 2008" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Дэд гарчиг (Монгол)</label>
+                <input class="form-input" id="hp-eyebrow-mn" placeholder="Улаанбаатар · Монгол · 2008 оноос" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Үндсэн гарчиг (Англи)</label>
+                <textarea class="form-textarea" id="hp-title-en" style="min-height:70px" placeholder="Expert counsel for Mongolia's most complex matters."></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Үндсэн гарчиг (Монгол)</label>
+                <textarea class="form-textarea" id="hp-title-mn" style="min-height:70px" placeholder="Монголын хамгийн нарийн төвөгтэй хэргүүдэд мэргэжлийн хууль зүйн зөвлөгөө."></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Дэд тайлбар (Англи)</label>
+                <textarea class="form-textarea" id="hp-sub-en" style="min-height:80px"></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Дэд тайлбар (Монгол)</label>
+                <textarea class="form-textarea" id="hp-sub-mn" style="min-height:80px"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Товч 1 (Англи)</label>
+                <input class="form-input" id="hp-cta1-en" placeholder="Get in Touch ›" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Товч 1 (Монгол)</label>
+                <input class="form-input" id="hp-cta1-mn" placeholder="Холбоо барих ›" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Товч 2 (Англи)</label>
+                <input class="form-input" id="hp-cta2-en" placeholder="Our Services" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Товч 2 (Монгол)</label>
+                <input class="form-input" id="hp-cta2-mn" placeholder="Үйлчилгээ" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About section -->
+        <div class="table-card" style="margin-bottom:20px">
+          <div class="table-toolbar">
+            <div>
+              <div class="section-title">Бидний тухай хэсэг</div>
+              <div class="section-subtitle">Нүүр хуудсын "About" хэсэг</div>
+            </div>
+          </div>
+          <div style="padding:20px">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Жижиг тэмдэглэгээ (Англи)</label>
+                <input class="form-input" id="hp-about-label-en" placeholder="About the Firm" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Жижиг тэмдэглэгээ (Монгол)</label>
+                <input class="form-input" id="hp-about-label-mn" placeholder="Фирмийн тухай" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Гарчиг (Англи)</label>
+                <input class="form-input" id="hp-about-title-en" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Гарчиг (Монгол)</label>
+                <input class="form-input" id="hp-about-title-mn" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Тайлбар (Англи)</label>
+                <textarea class="form-textarea" id="hp-about-body-en" style="min-height:90px"></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Тайлбар (Монгол)</label>
+                <textarea class="form-textarea" id="hp-about-body-mn" style="min-height:90px"></textarea>
+              </div>
+              <div class="form-section-label">Туршлагын жилийн тоо</div>
+              <div class="form-group">
+                <label class="form-label">Жил (тоо)</label>
+                <input class="form-input" id="hp-years" type="number" min="1" placeholder="16" />
+              </div>
+              <div class="form-group"></div>
+              <div class="form-section-label">Статистик тоонууд</div>
+              <div class="form-group">
+                <label class="form-label">Статистик 1 — Тоо</label>
+                <input class="form-input" id="hp-stat1-num" placeholder="350+" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 1 — Тайлбар (Англи)</label>
+                <input class="form-input" id="hp-stat1-label-en" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Статистик 1 — Тайлбар (Монгол)</label>
+                <input class="form-input" id="hp-stat1-label-mn" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 2 — Тоо</label>
+                <input class="form-input" id="hp-stat2-num" placeholder="1,200+" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 2 — Тайлбар (Англи)</label>
+                <input class="form-input" id="hp-stat2-label-en" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Статистик 2 — Тайлбар (Монгол)</label>
+                <input class="form-input" id="hp-stat2-label-mn" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 3 — Тоо</label>
+                <input class="form-input" id="hp-stat3-num" placeholder="18" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 3 — Тайлбар (Англи)</label>
+                <input class="form-input" id="hp-stat3-label-en" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Статистик 3 — Тайлбар (Монгол)</label>
+                <input class="form-input" id="hp-stat3-label-mn" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 4 — Тоо</label>
+                <input class="form-input" id="hp-stat4-num" placeholder="3" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Статистик 4 — Тайлбар (Англи)</label>
+                <input class="form-input" id="hp-stat4-label-en" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Статистик 4 — Тайлбар (Монгол)</label>
+                <input class="form-input" id="hp-stat4-label-mn" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact info section -->
+        <div class="table-card" style="margin-bottom:20px">
+          <div class="table-toolbar">
+            <div>
+              <div class="section-title">Холбооны мэдээлэл</div>
+              <div class="section-subtitle">Хаяг, утас, имэйл</div>
+            </div>
+          </div>
+          <div style="padding:20px">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Утасны дугаар</label>
+                <input class="form-input" id="hp-phone" placeholder="+976 7711-8899" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Имэйл хаяг</label>
+                <input class="form-input" id="hp-email" placeholder="info@tengerpartners.mn" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Хаяг (Англи)</label>
+                <textarea class="form-textarea" id="hp-addr-en" style="min-height:70px" placeholder="Sukhbaatar Square 3, Suite 801&#10;Sukhbaatar District, Ulaanbaatar 14200&#10;Mongolia"></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Хаяг (Монгол)</label>
+                <textarea class="form-textarea" id="hp-addr-mn" style="min-height:70px" placeholder="Сүхбаатарын талбай 3, 801 тоот&#10;Сүхбаатар дүүрэг, Улаанбаатар 14200&#10;Монгол улс"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:28px">
+          <button class="btn btn-outline" onclick="loadHomepageForm()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 7a6 6 0 1 0 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M1 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Буцаах
+          </button>
+          <button class="btn btn-primary" onclick="saveHomepage()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Нүүр хуудас хадгалах
+          </button>
         </div>
       </div>
 
@@ -1163,7 +1372,7 @@ function uid() { return 'x' + Math.random().toString(36).slice(2, 10) + Date.now
 // ============================================================
 //  TABS
 // ============================================================
-const tabTitles = { dashboard: 'Хяналтын самбар', news: 'Мэдээ нийтлэлүүд', team: 'Хуульчид' };
+const tabTitles = { dashboard: 'Хяналтын самбар', news: 'Мэдээ нийтлэлүүд', team: 'Хуульчид', homepage: 'Нүүр хуудас' };
 
 function showTab(name, navEl) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -1175,6 +1384,7 @@ function showTab(name, navEl) {
   if (name === 'news') renderNewsTable();
   if (name === 'team') renderTeamTable();
   if (name === 'dashboard') renderDashboard();
+  if (name === 'homepage') loadHomepageForm();
 }
 
 // ============================================================
@@ -1621,6 +1831,106 @@ document.addEventListener('keydown', function(e) {
     closeConfirm();
   }
 });
+
+// ============================================================
+//  HOMEPAGE DATA
+// ============================================================
+const HP_DEFAULTS = {
+  eyebrowEn: "Ulaanbaatar · Mongolia · Est. 2008",
+  eyebrowMn: "Улаанбаатар · Монгол · 2008 оноос",
+  titleEn: "Expert counsel for Mongolia's most complex matters.",
+  titleMn: "Монголын хамгийн нарийн төвөгтэй хэргүүдэд мэргэжлийн хууль зүйн зөвлөгөө.",
+  subEn: "Tenger Partners is a premier Mongolian law firm with deep expertise in corporate, mining, banking, and cross-border transactions — trusted by leading local and international clients for over 16 years.",
+  subMn: "Тэнгэр Партнерс нь корпорат, уул уурхай, банк санхүү болон хил дамнасан арилжааны гүйлгээний чиглэлээр 16 гаруй жилийн туршлагатай Монголын тэргүүлэх бие даасан хуулийн фирм юм.",
+  cta1En: "Get in Touch ›",
+  cta1Mn: "Холбоо барих ›",
+  cta2En: "Our Services",
+  cta2Mn: "Үйлчилгээ",
+  aboutLabelEn: "About the Firm",
+  aboutLabelMn: "Фирмийн тухай",
+  aboutTitleEn: "Trusted advisors at the heart of Mongolian business.",
+  aboutTitleMn: "Монголын бизнесийн зүрхэнд байдаг итгэлтэй хуулийн зөвлөхүүд.",
+  aboutBodyEn: "Founded in Ulaanbaatar in 2008, Tenger Partners has grown into one of Mongolia's most respected independent law firms. We combine deep local knowledge with international standards to deliver clear, practical, commercially-minded legal solutions.",
+  aboutBodyMn: "2008 онд Улаанбаатарт үүсгэн байгуулагдсан Тэнгэр Партнерс нь Монголын хамгийн нэр хүндтэй бие даасан хуулийн фирмүүдийн нэгд тооцогдох болсон. Бид орон нутгийн гүн мэдлэгийг олон улсын мэргэжлийн стандарттай хослуулан, тодорхой, практик, бизнесийн ашиг сонирхолд нийцсэн хууль зүйн шийдлийг хүргэдэг.",
+  years: "16",
+  stat1Num: "350+",
+  stat1LabelEn: "Clients served across 28 countries",
+  stat1LabelMn: "28 улс орны 350 гаруй үйлчлүүлэгч",
+  stat2Num: "1,200+",
+  stat2LabelEn: "Transactions and cases completed",
+  stat2LabelMn: "Дуусгасан гүйлгээ, хэрэг",
+  stat3Num: "18",
+  stat3LabelEn: "Qualified attorneys & legal professionals",
+  stat3LabelMn: "Мэргэшсэн хуульч, мэргэжилтэн",
+  stat4Num: "3",
+  stat4LabelEn: "Office languages: Mongolian, English, Russian",
+  stat4LabelMn: "Ажлын хэл: Монгол, Англи, Орос",
+  phone: "+976 7711-8899",
+  email: "info@tengerpartners.mn",
+  addrEn: "Sukhbaatar Square 3, Suite 801\nSukhbaatar District, Ulaanbaatar 14200\nMongolia",
+  addrMn: "Сүхбаатарын талбай 3, 801 тоот\nСүхбаатар дүүрэг, Улаанбаатар 14200\nМонгол улс"
+};
+
+const HP_FIELDS = [
+  { id: 'hp-eyebrow-en',       key: 'eyebrowEn' },
+  { id: 'hp-eyebrow-mn',       key: 'eyebrowMn' },
+  { id: 'hp-title-en',         key: 'titleEn' },
+  { id: 'hp-title-mn',         key: 'titleMn' },
+  { id: 'hp-sub-en',           key: 'subEn' },
+  { id: 'hp-sub-mn',           key: 'subMn' },
+  { id: 'hp-cta1-en',          key: 'cta1En' },
+  { id: 'hp-cta1-mn',          key: 'cta1Mn' },
+  { id: 'hp-cta2-en',          key: 'cta2En' },
+  { id: 'hp-cta2-mn',          key: 'cta2Mn' },
+  { id: 'hp-about-label-en',   key: 'aboutLabelEn' },
+  { id: 'hp-about-label-mn',   key: 'aboutLabelMn' },
+  { id: 'hp-about-title-en',   key: 'aboutTitleEn' },
+  { id: 'hp-about-title-mn',   key: 'aboutTitleMn' },
+  { id: 'hp-about-body-en',    key: 'aboutBodyEn' },
+  { id: 'hp-about-body-mn',    key: 'aboutBodyMn' },
+  { id: 'hp-years',            key: 'years' },
+  { id: 'hp-stat1-num',        key: 'stat1Num' },
+  { id: 'hp-stat1-label-en',   key: 'stat1LabelEn' },
+  { id: 'hp-stat1-label-mn',   key: 'stat1LabelMn' },
+  { id: 'hp-stat2-num',        key: 'stat2Num' },
+  { id: 'hp-stat2-label-en',   key: 'stat2LabelEn' },
+  { id: 'hp-stat2-label-mn',   key: 'stat2LabelMn' },
+  { id: 'hp-stat3-num',        key: 'stat3Num' },
+  { id: 'hp-stat3-label-en',   key: 'stat3LabelEn' },
+  { id: 'hp-stat3-label-mn',   key: 'stat3LabelMn' },
+  { id: 'hp-stat4-num',        key: 'stat4Num' },
+  { id: 'hp-stat4-label-en',   key: 'stat4LabelEn' },
+  { id: 'hp-stat4-label-mn',   key: 'stat4LabelMn' },
+  { id: 'hp-phone',            key: 'phone' },
+  { id: 'hp-email',            key: 'email' },
+  { id: 'hp-addr-en',          key: 'addrEn' },
+  { id: 'hp-addr-mn',          key: 'addrMn' }
+];
+
+function getHomepage() {
+  try {
+    return Object.assign({}, HP_DEFAULTS, JSON.parse(localStorage.getItem('tp_homepage')) || {});
+  } catch { return Object.assign({}, HP_DEFAULTS); }
+}
+function saveHomepageData(data) { localStorage.setItem('tp_homepage', JSON.stringify(data)); }
+
+function loadHomepageForm() {
+  const hp = getHomepage();
+  HP_FIELDS.forEach(({ id, key }) => {
+    const el = document.getElementById(id);
+    if (el) el.value = hp[key] || '';
+  });
+}
+
+function saveHomepage() {
+  const data = {};
+  HP_FIELDS.forEach(({ id, key }) => {
+    const el = document.getElementById(id);
+    if (el) data[key] = el.value.trim();
+  });
+  saveHomepageData(data);
+  showToast('Нүүр хуудас амжилттай хадгалагдлаа.', 'success');
+}
 
 // ============================================================
 //  INIT
