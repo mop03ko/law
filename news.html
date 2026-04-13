@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights & Publications — Tenger Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    /* ─── News Page ─── */
+    .news-page { padding: 80px 0 120px; background: var(--white); }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 56px; padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray2);
+    }
+    .filter-btn {
+      padding: 8px 20px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1.5px solid var(--gray2); background: transparent;
+      color: var(--muted); cursor: pointer; transition: all .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+
+    /* Featured article */
+    .featured-article {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; margin-bottom: 3px; background: var(--cream);
+      overflow: hidden; cursor: pointer;
+      transition: box-shadow .3s;
+    }
+    .featured-article:hover { box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+    .featured-img {
+      aspect-ratio: 4/3; background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .featured-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80') center/cover no-repeat;
+      opacity: .45; transition: opacity .3s;
+    }
+    .featured-article:hover .featured-img::before { opacity: .55; }
+    .featured-body {
+      padding: 48px 44px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .article-cat {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .article-title {
+      font-family: var(--heading); font-size: 24px; font-weight: 700;
+      color: var(--navy); line-height: 1.28; margin-bottom: 16px;
+    }
+    .featured-body .article-title { font-size: 28px; }
+    .article-excerpt { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+    .article-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .article-meta-dot { color: var(--gray2); }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      margin-top: 20px; transition: gap .2s;
+    }
+    .read-more:hover { gap: 14px; }
+
+    /* Articles grid */
+    .articles-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 3px; margin-bottom: 3px;
+    }
+    .article-card {
+      background: var(--cream); overflow: hidden;
+      cursor: pointer; transition: box-shadow .3s;
+    }
+    .article-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,.1); }
+    .article-img {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--navy); position: relative; overflow: hidden;
+    }
+    .article-img::before {
+      content: ''; position: absolute; inset: 0; opacity: .45;
+      background: url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=600&q=80') center/cover no-repeat;
+    }
+    .article-body { padding: 24px 24px 28px; }
+
+    /* Newsletter */
+    .newsletter {
+      background: var(--navy); padding: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap; margin-top: 3px;
+    }
+    .newsletter-text {}
+    .newsletter-title {
+      font-family: var(--heading); font-size: 22px; font-weight: 700; color: var(--white);
+    }
+    .newsletter-sub { font-size: 14px; color: rgba(255,255,255,.6); margin-top: 6px; }
+    .newsletter-form { display: flex; gap: 0; min-width: 340px; }
+    .newsletter-input {
+      flex: 1; padding: 14px 20px;
+      background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+      border-right: none; color: var(--white); font-family: var(--body);
+      font-size: 14px; outline: none; transition: border-color .2s;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,.35); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn {
+      padding: 14px 28px; background: var(--gold); color: var(--navy);
+      font-family: var(--body); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1.5px solid var(--gold); cursor: pointer; transition: all .2s; white-space: nowrap;
+    }
+    .newsletter-btn:hover { background: var(--gold2); }
+
+    /* Pagination */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 60px; }
+    .page-btn {
+      width: 40px; height: 40px; border: 1.5px solid var(--gray2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .2s;
+    }
+    .page-btn.active, .page-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    @media (max-width: 768px) {
+      .featured-article { grid-template-columns: 1fr; }
+      .featured-img { aspect-ratio: 16/9; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .newsletter { padding: 36px 24px; }
+      .newsletter-form { min-width: unset; width: 100%; }
+    }
+    @media (max-width: 1024px) {
+      .articles-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">TP</div>
+        <div class="logo-text">
+          <div class="logo-name">TENGER PARTNERS</div>
+          <div class="logo-sub" data-en>Attorneys at Law</div>
+          <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="about.html" data-en>About</a><a href="about.html" data-mn>Бидний тухай</a></li>
+          <li><a href="index.html#practice" data-en>Practice Areas</a><a href="index.html#practice" data-mn>Мэргэшлийн чиглэл</a></li>
+          <li><a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a></li>
+          <li><a href="news.html" class="active" data-en>Insights</a><a href="news.html" class="active" data-mn>Мэдээ & Нийтлэл</a></li>
+          <li><a href="contact.html" data-en>Contact</a><a href="contact.html" data-mn>Холбоо барих</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" onclick="setLang('mn')">МН</button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="about.html">About / Бидний тухай</a>
+  <a href="index.html#practice">Practice Areas / Мэргэшлийн чиглэл</a>
+  <a href="team.html">Our Team / Манай баг</a>
+  <a href="news.html">Insights / Мэдээ</a>
+  <a href="contact.html">Contact / Холбоо барих</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">
+        <div class="page-hero-eyebrow-line"></div>
+        <span data-en>Legal insights · Publications · Updates</span>
+        <span data-mn>Хуулийн аналитик · Нийтлэлүүд · Мэдээлэл</span>
+      </div>
+      <h1 data-en>Insights & Publications</h1>
+      <h1 data-mn>Мэдээ ба Аналитик Нийтлэлүүд</h1>
+      <p data-en>Stay current with Mongolia's evolving legal landscape. Our attorneys share timely analysis, regulatory updates, and practical guidance.</p>
+      <p data-mn>Монголын хөгжиж буй хуулийн орчинтой нийцэж байгаарай. Манай хуульчид цаг үеэ олсон дүн шинжилгээ, зохицуулалтын мэдээлэл болон практик зөвлөмжийг хуваалцдаг.</p>
+      <div class="breadcrumb">
+        <a href="index.html" data-en>Home</a><a href="index.html" data-mn>Нүүр</a>
+        <span>›</span>
+        <span class="current" data-en>Insights</span>
+        <span class="current" data-mn>Мэдээ & Нийтлэл</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news-page">
+  <div class="container">
+    <!-- Filter bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" onclick="filterNews('all', this)">
+        <span data-en>All</span><span data-mn>Бүгд</span>
+      </button>
+      <button class="filter-btn" data-filter="Legal Update" onclick="filterNews('Legal Update', this)">
+        <span data-en>Legal Updates</span><span data-mn>Хуулийн Мэдээлэл</span>
+      </button>
+      <button class="filter-btn" data-filter="Mining Law" onclick="filterNews('Mining Law', this)">
+        <span data-en>Mining Law</span><span data-mn>Уул Уурхайн Хууль</span>
+      </button>
+      <button class="filter-btn" data-filter="Banking & Finance" onclick="filterNews('Banking & Finance', this)">
+        <span data-en>Banking & Finance</span><span data-mn>Банк ба Санхүү</span>
+      </button>
+      <button class="filter-btn" data-filter="Corporate" onclick="filterNews('Corporate', this)">
+        <span data-en>Corporate</span><span data-mn>Корпорат</span>
+      </button>
+    </div>
+
+    <!-- Articles rendered by JS -->
+    <div id="articlesContainer"></div>
+
+    <!-- Newsletter -->
+    <div class="newsletter reveal">
+      <div class="newsletter-text">
+        <div class="newsletter-title" data-en>Subscribe to our Legal Updates</div>
+        <div class="newsletter-title" data-mn>Хуулийн Мэдээллийн Захиалга</div>
+        <div class="newsletter-sub" data-en>Receive timely alerts on Mongolian legal developments directly in your inbox.</div>
+        <div class="newsletter-sub" data-mn>Монголын хуулийн өөрчлөлтүүдийн цаг алдалгүй мэдэгдлийг шуудангийн хаягтаа хүлээн авна уу.</div>
+      </div>
+      <div>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="newsletter-input" id="nlEmail" placeholder="your@company.com" required />
+          <button type="submit" class="newsletter-btn" data-en>Subscribe</button>
+          <button type="submit" class="newsletter-btn" data-mn>Захиалах</button>
+        </form>
+        <div id="nlSuccess" style="display:none;color:var(--gold);font-size:13px;margin-top:10px;font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <div class="logo-mark">TP</div>
+          <div class="logo-text">
+            <div class="logo-name">TENGER PARTNERS</div>
+            <div class="logo-sub" data-en>Attorneys at Law</div>
+            <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+          </div>
+        </div>
+        <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008.</p>
+        <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Practice Areas</div>
+        <div class="footer-col-title" data-mn>Мэргэшлийн чиглэл</div>
+        <div class="footer-links">
+          <a href="index.html#practice" data-en>Corporate & Commercial</a>
+          <a href="index.html#practice" data-mn>Корпорат болон Арилжааны Хууль</a>
+          <a href="index.html#practice" data-en>Mining & Resources</a>
+          <a href="index.html#practice" data-mn>Уул Уурхай ба Нөөц</a>
+          <a href="index.html#practice" data-en>Banking & Finance</a>
+          <a href="index.html#practice" data-mn>Банк ба Санхүү</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>The Firm</div>
+        <div class="footer-col-title" data-mn>Фирм</div>
+        <div class="footer-links">
+          <a href="about.html" data-en>About Us</a><a href="about.html" data-mn>Бидний тухай</a>
+          <a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a>
+          <a href="news.html" data-en>Publications</a><a href="news.html" data-mn>Нийтлэлүүд</a>
+          <a href="contact.html" data-en>Contact</a><a href="contact.html" data-mn>Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Contact</div>
+        <div class="footer-col-title" data-mn>Холбоо барих</div>
+        <div class="footer-links">
+          <a href="tel:+97677118899">+976 7711-8899</a>
+          <a href="mailto:info@tengerpartners.mn">info@tengerpartners.mn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Tenger Partners LLC. All rights reserved.</span>
+      <span data-mn>© 2026 Тэнгэр Партнерс ХХК. Бүх эрх хуулийн дагуу хамгаалагдсан.</span>
+      <div class="footer-legal">
+        <a href="#" data-en>Privacy Policy</a><a href="#" data-mn>Нууцлалын бодлого</a>
+        <a href="#" data-en>Legal Notice</a><a href="#" data-mn>Хуулийн мэдэгдэл</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+  const IMG_MAP = {
+    'Legal Update':     'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&q=80',
+    'Mining Law':       'https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=700&q=80',
+    'Banking & Finance':'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80',
+    'Corporate':        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80',
+    'Employment':       'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=80',
+    'Other':            'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=80',
+  };
+
+  let allNews = [], currentFilter = 'all';
+
+  function renderArticles(list) {
+    const isMn = document.body.classList.contains('mn');
+    const container = document.getElementById('articlesContainer');
+    if (!list.length) {
+      container.innerHTML = `<p style="text-align:center;color:var(--muted);padding:60px 0;">${isMn ? 'Нийтлэл олдсонгүй.' : 'No articles found.'}</p>`;
+      return;
+    }
+
+    let html = '';
+    const featured = list[0];
+    const img0 = featured.imageUrl || IMG_MAP[featured.categoryEn] || IMG_MAP['Other'];
+    html += `
+      <a href="#" class="featured-article reveal" onclick="return false;">
+        <div class="featured-img" style="background:var(--navy);">
+          <div style="position:absolute;inset:0;background:url('${img0}') center/cover no-repeat;opacity:.45;"></div>
+        </div>
+        <div class="featured-body">
+          <div class="article-cat">${isMn ? featured.categoryMn : featured.categoryEn}</div>
+          <h2 class="article-title">${isMn ? featured.titleMn : featured.titleEn}</h2>
+          <p class="article-excerpt">${isMn ? featured.excerptMn : featured.excerptEn}</p>
+          <div class="article-meta">
+            <span>${featured.author}</span>
+            <span class="article-meta-dot">·</span>
+            <span>${formatDate(featured.date, isMn ? 'mn' : 'en')}</span>
+          </div>
+          <span class="read-more">${isMn ? 'Дэлгэрэнгүй унших →' : 'Read full article →'}</span>
+        </div>
+      </a>`;
+
+    if (list.length > 1) {
+      html += '<div class="articles-grid">';
+      list.slice(1).forEach(article => {
+        const img = article.imageUrl || IMG_MAP[article.categoryEn] || IMG_MAP['Other'];
+        html += `
+          <a href="#" class="article-card reveal" onclick="return false;">
+            <div class="article-img" style="background:var(--navy);">
+              <div style="position:absolute;inset:0;background:url('${img}') center/cover no-repeat;opacity:.45;"></div>
+            </div>
+            <div class="article-body">
+              <div class="article-cat">${isMn ? article.categoryMn : article.categoryEn}</div>
+              <h3 class="article-title">${isMn ? article.titleMn : article.titleEn}</h3>
+              <p class="article-excerpt" style="font-size:13px;">${isMn ? article.excerptMn : article.excerptEn}</p>
+              <div class="article-meta">
+                <span>${article.author}</span>
+                <span class="article-meta-dot">·</span>
+                <span>${formatDate(article.date, isMn ? 'mn' : 'en')}</span>
+              </div>
+            </div>
+          </a>`;
+      });
+      html += '</div>';
+    }
+
+    container.innerHTML = html;
+
+    // re-trigger reveal
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  }
+
+  function filterNews(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = cat === 'all' ? allNews : allNews.filter(a => a.categoryEn === cat);
+    renderArticles(filtered);
+  }
+
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    const isMn = document.body.classList.contains('mn');
+    const el = document.getElementById('nlSuccess');
+    el.style.display = 'block';
+    el.textContent = isMn ? '✓ Амжилттай захиалагдлаа!' : '✓ Successfully subscribed!';
+    document.getElementById('nlEmail').value = '';
+  }
+
+  // Init
+  allNews = getNews();
+  renderArticles(allNews);
+
+  // Re-render on language change
+  const origSetLang = setLang;
+  window.setLang = function(lang) {
+    origSetLang(lang);
+    const filtered = currentFilter === 'all' ? allNews : allNews.filter(a => a.categoryEn === currentFilter);
+    renderArticles(filtered);
+  };
+</script>
+</body>
+</html>

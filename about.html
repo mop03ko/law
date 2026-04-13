@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Tenger Partners | Mongolian Law Firm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    /* ─── About Page ─── */
+    .about-intro { padding: 100px 0; background: var(--white); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-img {
+      width: 100%; aspect-ratio: 4/5; position: relative;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy2) 100%);
+      overflow: hidden;
+    }
+    .intro-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=800&q=80') center/cover no-repeat;
+      opacity: .35;
+    }
+    .intro-img-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold); padding: 24px 28px; z-index: 1;
+    }
+    .badge-num { font-family: var(--heading); font-size: 44px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .badge-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); opacity: .75; margin-top: 4px; }
+
+    /* Timeline */
+    .timeline-section { padding: 100px 0; background: var(--cream); }
+    .timeline { position: relative; margin-top: 60px; }
+    .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: var(--gray2); transform: translateX(-50%); }
+    .tl-item { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; margin-bottom: 56px; align-items: center; }
+    .tl-item:nth-child(even) .tl-content { grid-column: 3; }
+    .tl-item:nth-child(even) .tl-empty   { grid-column: 1; grid-row: 1; }
+    .tl-dot {
+      width: 14px; height: 14px; background: var(--gold); border-radius: 50%;
+      margin: 0 auto; position: relative; z-index: 1; flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(201,168,76,.2);
+    }
+    .tl-content { background: var(--white); padding: 28px 32px; }
+    .tl-year { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 8px; }
+    .tl-title { font-family: var(--heading); font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .tl-desc { font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .tl-empty {}
+
+    /* Values */
+    .values-section { padding: 100px 0; background: var(--navy); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+    .value-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); padding: 40px 32px; transition: all .3s; }
+    .value-card:hover { background: rgba(201,168,76,.07); border-color: rgba(201,168,76,.2); }
+    .value-num { font-family: var(--heading); font-size: 52px; font-weight: 800; color: rgba(201,168,76,.15); line-height: 1; margin-bottom: 20px; }
+    .value-icon-big { font-size: 36px; margin-bottom: 16px; }
+    .value-name { font-family: var(--heading); font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+    .value-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.6); }
+
+    /* Awards */
+    .awards-section { padding: 100px 0; background: var(--white); }
+    .awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .award-card { border: 1.5px solid var(--gray2); padding: 32px; transition: border-color .2s; }
+    .award-card:hover { border-color: var(--gold); }
+    .award-org { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .award-title { font-family: var(--heading); font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .award-sub { font-size: 13px; color: var(--muted); }
+    .award-year { display: inline-block; margin-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; background: var(--cream); color: var(--muted); }
+
+    /* Office */
+    .office-section { padding: 100px 0; background: var(--cream); }
+    .office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 60px; }
+    .office-img { width: 100%; aspect-ratio: 4/3; background: var(--navy); position: relative; overflow: hidden; }
+    .office-img::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80') center/cover no-repeat; opacity: .5; }
+    .office-details { display: flex; flex-direction: column; gap: 28px; }
+    .office-item { display: flex; gap: 16px; }
+    .office-item-icon { font-size: 22px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .office-item-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .office-item-value { font-size: 15px; color: var(--navy); line-height: 1.6; }
+
+    /* Stats bar */
+    .stats-bar { padding: 60px 0; background: var(--navy2); }
+    .stats-row { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 32px; }
+    .stat-block { text-align: center; }
+    .stat-n { font-family: var(--heading); font-size: 40px; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-n span { color: var(--gold); }
+    .stat-l { font-size: 12px; letter-spacing: 0.1em; color: rgba(255,255,255,.5); margin-top: 6px; text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+      .intro-grid, .office-grid { grid-template-columns: 1fr; gap: 40px; }
+      .intro-img-badge { position: static; margin-top: 16px; display: inline-block; }
+      .values-grid, .awards-grid { grid-template-columns: 1fr; }
+      .timeline::before { left: 20px; }
+      .tl-item { grid-template-columns: 40px 1fr; }
+      .tl-item:nth-child(even) .tl-content { grid-column: 2; }
+      .tl-item:nth-child(even) .tl-empty { display: none; }
+      .tl-dot { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">TP</div>
+        <div class="logo-text">
+          <div class="logo-name">TENGER PARTNERS</div>
+          <div class="logo-sub" data-en>Attorneys at Law</div>
+          <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="about.html" class="active" data-en>About</a><a href="about.html" class="active" data-mn>Бидний тухай</a></li>
+          <li><a href="index.html#practice" data-en>Practice Areas</a><a href="index.html#practice" data-mn>Мэргэшлийн чиглэл</a></li>
+          <li><a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a></li>
+          <li><a href="news.html" data-en>Insights</a><a href="news.html" data-mn>Мэдээ & Нийтлэл</a></li>
+          <li><a href="contact.html" data-en>Contact</a><a href="contact.html" data-mn>Холбоо барих</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" onclick="setLang('mn')">МН</button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="about.html">About / Бидний тухай</a>
+  <a href="index.html#practice">Practice Areas / Мэргэшлийн чиглэл</a>
+  <a href="team.html">Our Team / Манай баг</a>
+  <a href="news.html">Insights / Мэдээ</a>
+  <a href="contact.html">Contact / Холбоо барих</a>
+</div>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">
+        <div class="page-hero-eyebrow-line"></div>
+        <span data-en>Est. 2008 · Ulaanbaatar, Mongolia</span>
+        <span data-mn>2008 оноос · Улаанбаатар, Монгол улс</span>
+      </div>
+      <h1 data-en>About Tenger Partners</h1>
+      <h1 data-mn>Тэнгэр Партнерсийн тухай</h1>
+      <p data-en>A premier independent Mongolian law firm built on 16 years of excellence, integrity, and client-focused counsel.</p>
+      <p data-mn>16 жилийн туршлага, шударга ёс, үйлчлүүлэгч төвтэй зөвлөгөөн дээр тулгуурласан Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
+      <div class="breadcrumb">
+        <a href="index.html" data-en>Home</a><a href="index.html" data-mn>Нүүр</a>
+        <span>›</span>
+        <span class="current" data-en>About Us</span>
+        <span class="current" data-mn>Бидний тухай</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="about-intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="reveal">
+        <div class="intro-img">
+          <div class="intro-img-badge">
+            <div class="badge-num">16<span style="font-size:22px">+</span></div>
+            <div class="badge-lbl" data-en>Years of practice</div>
+            <div class="badge-lbl" data-mn>Жилийн туршлага</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="section-label" data-en>Our Story</div>
+        <div class="section-label" data-mn>Манай түүх</div>
+        <h2 class="section-title" data-en>Mongolia's trusted independent law firm since 2008.</h2>
+        <h2 class="section-title" data-mn>2008 оноос Монголын итгэлтэй бие даасан хуулийн фирм.</h2>
+        <p class="section-body" data-en>Tenger Partners was founded by a group of experienced Mongolian and internationally-trained lawyers who shared a single vision: to provide world-class legal services that truly understand Mongolia's unique legal landscape.</p>
+        <p class="section-body" data-mn>Тэнгэр Партнерс нь ганц л зорилго — Монголын өвөрмөц хуулийн орчинг үнэн гүнзгий ойлгосон дэлхийн түвшний хуулийн үйлчилгээ үзүүлэх — зорилгоо хуваалцсан туршлагатай Монгол болон гадаадад боловсрол эзэмшсэн хуульчдын бүлэг 2008 онд үүсгэн байгуулсан.</p>
+        <p class="section-body" data-en>Today, we stand as one of Mongolia's highest-ranked independent law firms — trusted by multinationals, financial institutions, state entities, and leading domestic businesses on their most critical legal matters.</p>
+        <p class="section-body" data-mn>Өнөөдөр бид олон улсын корпорациуд, санхүүгийн байгууллагууд, төрийн байгууллагууд болон Монголын тэргүүлэх дотоодын бизнес эрхлэгчдэд хамгийн чухал хуулийн асуудлуудад нь найдварлан зөвлөж буй Монголын хамгийн өндөр зэрэглэлтэй бие даасан хуулийн фирмүүдийн нэг болж байна.</p>
+        <div style="margin-top:36px;">
+          <a href="contact.html" class="btn btn-gold" data-en>Get in Touch →</a>
+          <a href="contact.html" class="btn btn-gold" data-mn>Холбоо барих →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-block reveal">
+        <div class="stat-n">16<span>+</span></div>
+        <div class="stat-l" data-en>Years in practice</div>
+        <div class="stat-l" data-mn>Жилийн туршлага</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-1">
+        <div class="stat-n">350<span>+</span></div>
+        <div class="stat-l" data-en>Active clients</div>
+        <div class="stat-l" data-mn>Идэвхтэй үйлчлүүлэгчид</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-2">
+        <div class="stat-n">1,200<span>+</span></div>
+        <div class="stat-l" data-en>Matters completed</div>
+        <div class="stat-l" data-mn>Дуусгасан хэрэг</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-3">
+        <div class="stat-n">28</div>
+        <div class="stat-l" data-en>Countries represented</div>
+        <div class="stat-l" data-mn>Улс орон</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-4">
+        <div class="stat-n">18</div>
+        <div class="stat-l" data-en>Legal professionals</div>
+        <div class="stat-l" data-mn>Мэргэжлийн хуульч</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Values -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-label" data-en>Our Core Values</div>
+    <div class="section-label" data-mn>Манай үндсэн үнэт зүйлс</div>
+    <h2 class="section-title light" data-en>The principles that guide everything we do.</h2>
+    <h2 class="section-title light" data-mn>Манай үйл ажиллагааны үндэс болсон зарчмууд.</h2>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <div class="value-icon-big">⚖</div>
+        <div class="value-name" data-en>Integrity Above All</div>
+        <div class="value-name" data-mn>Шударга ёс — Эрхэм зорилго</div>
+        <div class="value-text" data-en>We uphold the highest ethical and professional standards in every matter, without exception. Our reputation is built on trust earned through decades of principled practice.</div>
+        <div class="value-text" data-mn>Бид хариуцаж буй бүх хэрэгт хуулийн болон мэргэжлийн ёс зүйн хамгийн өндөр стандартыг ямар ч онцгой тохиолдолгүйгээр чанд баримтладаг. Манай нэр хүнд нь арван жилийн турш зарчимч практикаар олж авсан итгэлийн дээр тулгуурлана.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-num">02</div>
+        <div class="value-icon-big">◈</div>
+        <div class="value-name" data-en>Commercial Acumen</div>
+        <div class="value-name" data-mn>Бизнесийн ухаалаг мэдрэмж</div>
+        <div class="value-text" data-en>Legal advice divorced from business reality serves no one. We ground our counsel in commercial sense — always asking what actually moves your business forward.</div>
+        <div class="value-text" data-mn>Бизнесийн бодит байдлаас тусгаарлагдсан хуулийн зөвлөгөө хэнд ч тустай биш. Бид зөвлөгөөгөө арилжааны логикт суурилуулан, таны бизнесийг урагшлуулах зүйлийг үргэлж асуудаг.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-num">03</div>
+        <div class="value-icon-big">🤝</div>
+        <div class="value-name" data-en>True Partnership</div>
+        <div class="value-name" data-mn>Жинхэнэ хамтын ажиллагаа</div>
+        <div class="value-text" data-en>We are not a transactional firm. We invest in understanding your business, building relationships that last far beyond individual matters.</div>
+        <div class="value-text" data-mn>Бид ганцхан гүйлгээнд чиглэсэн фирм биш. Таны бизнесийг ойлгоход хөрөнгө оруулан, тодорхой хэрэгт хязгаарлагдалгүй урт удаан хамтын харилцаа бүтээдэг.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">04</div>
+        <div class="value-icon-big">🎯</div>
+        <div class="value-name" data-en>Results-Oriented</div>
+        <div class="value-name" data-mn>Үр дүнд чиглэсэн</div>
+        <div class="value-text" data-en>Every instruction we receive has a goal. We focus relentlessly on achieving the outcome that matters, cutting through complexity with precision and speed.</div>
+        <div class="value-text" data-mn>Бид хүлээн авдаг бүх даалгавар зорилготой. Нарийн төвөгтэй байдлыг нарийвчлал болон хурдаар давж, чухал үр дүнд хүрэхэд тасралтгүй анхаарал хандуулдаг.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-num">05</div>
+        <div class="value-icon-big">🌐</div>
+        <div class="value-name" data-en>Global Perspective</div>
+        <div class="value-name" data-mn>Дэлхийн өнцгөөс харах</div>
+        <div class="value-text" data-en>Our attorneys bring international training and global experience to every matter — ensuring our Mongolian practice meets the highest international benchmarks.</div>
+        <div class="value-text" data-mn>Манай хуульчид олон улсын сургалт болон дэлхийн туршлагаа бүх хэрэгт нэвтрүүлэн, манай Монголын практик хамгийн өндөр олон улсын стандартыг хангаж байхыг хангадаг.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-num">06</div>
+        <div class="value-icon-big">🔒</div>
+        <div class="value-name" data-en>Absolute Confidentiality</div>
+        <div class="value-name" data-mn>Бүрэн нууцлал</div>
+        <div class="value-text" data-en>The information you share with us never leaves the room. Discretion and confidentiality are not policies — they are the foundation of the attorney-client relationship.</div>
+        <div class="value-text" data-mn>Таны бидэнтэй хуваалцсан мэдээлэл гадагш гарахгүй. Нууцлал болон эмзэг байдал нь дүрмийн асуудал биш — харин өмгөөлөгч, үйлчлүүлэгчийн харилцааны суурь юм.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-label" data-en>Our History</div>
+    <div class="section-label" data-mn>Манай түүх</div>
+    <h2 class="section-title" data-en>Key milestones in our growth.</h2>
+    <h2 class="section-title" data-mn>Хөгжлийн гол үе шатууд.</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-year">2008</div>
+          <div class="tl-title" data-en>Foundation</div>
+          <div class="tl-title" data-mn>Үүсгэн байгуулагдсан</div>
+          <div class="tl-desc" data-en>Tenger Partners is established in Ulaanbaatar by four founding partners with a combined 40 years of experience in Mongolian law.</div>
+          <div class="tl-desc" data-mn>Тэнгэр Партнерс нь Монголын хуульд нийлээд 40 жилийн туршлагатай дөрвөн үүсгэн байгуулагч түнштэй Улаанбаатарт байгуулагдлаа.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2011</div>
+          <div class="tl-title" data-en>First Chambers Ranking</div>
+          <div class="tl-title" data-mn>Chambers зэрэглэлд орсон</div>
+          <div class="tl-desc" data-en>Ranked for the first time by Chambers Asia-Pacific in General Business Law, recognizing the firm's rapid growth and client base.</div>
+          <div class="tl-desc" data-mn>Chambers Asia-Pacific-аас Ерөнхий Бизнесийн Хуулийн чиглэлд анх удаа зэрэглэлд орж, фирмийн хурдтай өсөлт болон үйлчлүүлэгчдийн баазыг хүлээн зөвшөөрүүлсэн.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-year">2014</div>
+          <div class="tl-title" data-en>Mining Practice Expansion</div>
+          <div class="tl-title" data-mn>Уул уурхайн практик өргөжсөн</div>
+          <div class="tl-desc" data-en>Launched a dedicated Mining & Natural Resources practice, advising on Mongolia's largest copper and coal projects.</div>
+          <div class="tl-desc" data-mn>Монголын хамгийн том зэс болон нүүрсний төслүүдэд зөвлөж тусгайлсан Уул Уурхай ба Байгалийн Нөөцийн практикийг нээлаа.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2018</div>
+          <div class="tl-title" data-en>10th Anniversary & Band 1</div>
+          <div class="tl-title" data-mn>10 жилийн ойн тэмдэглэл & 1-р Банд</div>
+          <div class="tl-desc" data-en>Celebrated 10 years of practice and achieved Chambers Band 1 status in General Business Law — Mongolia's highest ranking for any independent firm.</div>
+          <div class="tl-desc" data-mn>10 жилийн ойг тэмдэглэж, Монголын аливаа бие даасан фирмийн хамгийн өндөр зэрэглэл болох Chambers 1-р Бандад хүрсэн.</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-year">2021</div>
+          <div class="tl-title" data-en>Banking & Finance Tier 1</div>
+          <div class="tl-title" data-mn>Банк & Санхүүгийн 1-р зэрэглэл</div>
+          <div class="tl-desc" data-en>IFLR1000 recognized Tenger Partners as Tier 1 in Financial & Corporate Law, reflecting our growing capital markets and project finance practice.</div>
+          <div class="tl-desc" data-mn>IFLR1000-аас Тэнгэр Партнерсийг Санхүүгийн ба Корпорат Хуульд 1-р зэрэглэлд хүлээн зөвшөөрч, хөрөнгийн зах зээл болон төслийн санхүүжилтийн практикийн өсөлтийг тусгасан.</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2024–2026</div>
+          <div class="tl-title" data-en>Continued Excellence</div>
+          <div class="tl-title" data-mn>Тасралтгүй шилдэг байдал</div>
+          <div class="tl-desc" data-en>Advising on landmark renewable energy projects, major cross-border M&A transactions, and Mongolia's evolving fintech regulatory landscape.</div>
+          <div class="tl-desc" data-mn>Тэргүүлэх сэргээгдэх эрчим хүчний төслүүд, томоохон хил дамнасан M&A гүйлгээнүүд болон Монголын хөгжиж буй финтек зохицуулалтын орчинд зөвлөгөө өгч байна.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<section class="awards-section">
+  <div class="container">
+    <div class="section-label" data-en>Rankings & Recognition</div>
+    <div class="section-label" data-mn>Зэрэглэл ба Хүлээн зөвшөөрөлт</div>
+    <h2 class="section-title" data-en>Independently recognized for excellence.</h2>
+    <h2 class="section-title" data-mn>Шилдэг байдлаараа бие даан хүлээн зөвшөөрөгдсөн.</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-org">Chambers Asia-Pacific</div>
+        <div class="award-title">Band 1</div>
+        <div class="award-sub" data-en>General Business Law · Mongolia</div>
+        <div class="award-sub" data-mn>Ерөнхий Бизнесийн Хууль · Монгол</div>
+        <div class="award-year">2019 – 2026</div>
+      </div>
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-org">IFLR1000</div>
+        <div class="award-title">Tier 1</div>
+        <div class="award-sub" data-en>Financial & Corporate Law</div>
+        <div class="award-sub" data-mn>Санхүүгийн ба Корпорат Хууль</div>
+        <div class="award-year">2021 – 2026</div>
+      </div>
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-org">Legal 500 Asia-Pacific</div>
+        <div class="award-title">Top 3</div>
+        <div class="award-sub" data-en>Leading Firm · Mongolia</div>
+        <div class="award-sub" data-mn>Тэргүүлэх Фирм · Монгол</div>
+        <div class="award-year">2020 – 2026</div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-org">AsiaLaw Profiles</div>
+        <div class="award-title">★★★★</div>
+        <div class="award-sub" data-en>Outstanding Firm</div>
+        <div class="award-sub" data-mn>Гайхалтай Фирм</div>
+        <div class="award-year">4 consecutive years</div>
+      </div>
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-org">Best Lawyers</div>
+        <div class="award-title">6 Listed</div>
+        <div class="award-sub" data-en>Attorneys recognized in Mongolia</div>
+        <div class="award-sub" data-mn>Монголын хуульчид хүлээн зөвшөөрөгдсөн</div>
+        <div class="award-year">2026 Edition</div>
+      </div>
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-org">Who's Who Legal</div>
+        <div class="award-title">4 Notables</div>
+        <div class="award-sub" data-en>Notable Practitioners · Mongolia</div>
+        <div class="award-sub" data-mn>Онцлог мэргэжлийн хуульчид · Монгол</div>
+        <div class="award-year">2025 – 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Office -->
+<section class="office-section">
+  <div class="container">
+    <div class="section-label" data-en>Our Office</div>
+    <div class="section-label" data-mn>Манай оффис</div>
+    <h2 class="section-title" data-en>Located at the heart of Ulaanbaatar.</h2>
+    <h2 class="section-title" data-mn>Улаанбаатарын зүрхэнд байрладаг.</h2>
+    <div class="office-grid">
+      <div class="reveal">
+        <div class="office-img"></div>
+      </div>
+      <div class="office-details reveal reveal-delay-2">
+        <div class="office-item">
+          <div class="office-item-icon">📍</div>
+          <div>
+            <div class="office-item-label" data-en>Address</div>
+            <div class="office-item-label" data-mn>Хаяг</div>
+            <div class="office-item-value" data-en>Sukhbaatar Square 3, Suite 801<br>Sukhbaatar District, Ulaanbaatar 14200<br>Mongolia</div>
+            <div class="office-item-value" data-mn>Сүхбаатарын талбай 3, 801 тоот<br>Сүхбаатар дүүрэг, Улаанбаатар 14200<br>Монгол улс</div>
+          </div>
+        </div>
+        <div class="office-item">
+          <div class="office-item-icon">📞</div>
+          <div>
+            <div class="office-item-label" data-en>Phone</div>
+            <div class="office-item-label" data-mn>Утас</div>
+            <div class="office-item-value">+976 7711-8899</div>
+          </div>
+        </div>
+        <div class="office-item">
+          <div class="office-item-icon">✉</div>
+          <div>
+            <div class="office-item-label" data-en>Email</div>
+            <div class="office-item-label" data-mn>Имэйл</div>
+            <div class="office-item-value">info@tengerpartners.mn</div>
+          </div>
+        </div>
+        <div class="office-item">
+          <div class="office-item-icon">🌐</div>
+          <div>
+            <div class="office-item-label" data-en>Languages</div>
+            <div class="office-item-label" data-mn>Ажлын хэлүүд</div>
+            <div class="office-item-value" data-en>Mongolian · English · Russian</div>
+            <div class="office-item-value" data-mn>Монгол · Англи · Орос</div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-navy" data-en>Contact Us →</a>
+        <a href="contact.html" class="btn btn-navy" data-mn>Холбоо барих →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <div class="logo-mark">TP</div>
+          <div class="logo-text">
+            <div class="logo-name">TENGER PARTNERS</div>
+            <div class="logo-sub" data-en>Attorneys at Law</div>
+            <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+          </div>
+        </div>
+        <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008 — excellence, integrity, results.</p>
+        <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм — шилдэг байдал, шударга ёс, бодит үр дүн.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Practice Areas</div>
+        <div class="footer-col-title" data-mn>Мэргэшлийн чиглэл</div>
+        <div class="footer-links">
+          <a href="index.html#practice" data-en>Corporate & Commercial</a>
+          <a href="index.html#practice" data-mn>Корпорат болон Арилжааны Хууль</a>
+          <a href="index.html#practice" data-en>Mining & Resources</a>
+          <a href="index.html#practice" data-mn>Уул Уурхай ба Нөөц</a>
+          <a href="index.html#practice" data-en>Banking & Finance</a>
+          <a href="index.html#practice" data-mn>Банк ба Санхүү</a>
+          <a href="index.html#practice" data-en>Dispute Resolution</a>
+          <a href="index.html#practice" data-mn>Маргаан Шийдвэрлэх</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>The Firm</div>
+        <div class="footer-col-title" data-mn>Фирм</div>
+        <div class="footer-links">
+          <a href="about.html" data-en>About Us</a>
+          <a href="about.html" data-mn>Бидний тухай</a>
+          <a href="team.html" data-en>Our Team</a>
+          <a href="team.html" data-mn>Манай баг</a>
+          <a href="news.html" data-en>Publications</a>
+          <a href="news.html" data-mn>Нийтлэлүүд</a>
+          <a href="contact.html" data-en>Contact</a>
+          <a href="contact.html" data-mn>Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Contact</div>
+        <div class="footer-col-title" data-mn>Холбоо барих</div>
+        <div class="footer-links">
+          <a href="tel:+97677118899">+976 7711-8899</a>
+          <a href="mailto:info@tengerpartners.mn">info@tengerpartners.mn</a>
+        </div>
+        <div style="margin-top:20px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.35);" data-en>Sukhbaatar Square 3, Suite 801<br>Ulaanbaatar 14200, Mongolia</div>
+        <div style="margin-top:20px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.35);" data-mn>Сүхбаатарын талбай 3, 801 тоот<br>Улаанбаатар 14200, Монгол улс</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Tenger Partners LLC. All rights reserved.</span>
+      <span data-mn>© 2026 Тэнгэр Партнерс ХХК. Бүх эрх хуулийн дагуу хамгаалагдсан.</span>
+      <div class="footer-legal">
+        <a href="#" data-en>Privacy Policy</a><a href="#" data-mn>Нууцлалын бодлого</a>
+        <a href="#" data-en>Legal Notice</a><a href="#" data-mn>Хуулийн мэдэгдэл</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

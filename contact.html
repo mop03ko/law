@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Tenger Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .contact-page { padding: 80px 0 0; background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; padding-bottom: 80px; }
+
+    /* Info side */
+    .contact-info .section-body { margin-top: 16px; }
+    .contact-items { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .ci-icon { width: 44px; height: 44px; border: 1px solid rgba(201,168,76,.28); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 19px; flex-shrink: 0; }
+    .ci-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 4px; }
+    .ci-value { font-size: 15px; color: var(--white); line-height: 1.55; }
+    .ci-value a { color: var(--gold); }
+    .ci-value a:hover { text-decoration: underline; }
+
+    .lang-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 40px; }
+    .lang-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); padding: 16px; text-align: center; }
+    .lang-flag { font-size: 24px; margin-bottom: 6px; }
+    .lang-name { font-size: 12px; font-weight: 600; color: var(--white); }
+
+    /* Form */
+    .contact-form-box { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); padding: 48px; }
+    .form-title { font-family: var(--heading); font-size: 24px; font-weight: 700; color: var(--white); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+    .form-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.1);
+      padding: 13px 17px; font-family: var(--body); font-size: 14px;
+      color: var(--white); outline: none; transition: border-color .2s; width: 100%;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,.28); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a84c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 15px; cursor: pointer;
+    }
+    .form-select option { background: var(--navy); color: var(--white); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 22px; }
+    .form-check input { margin-top: 3px; accent-color: var(--gold); cursor: pointer; }
+    .form-check label { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.6; cursor: pointer; }
+    .form-submit { width: 100%; justify-content: center; padding: 16px; font-size: 12px; margin-top: 4px; }
+
+    /* Map */
+    .map-section {
+      height: 340px; background: var(--navy2); position: relative; overflow: hidden;
+      border-top: 1px solid rgba(201,168,76,.1);
+    }
+    .map-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1800&q=80') center/cover no-repeat;
+      opacity: .14;
+    }
+    .map-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .map-card { background: var(--gold); padding: 20px 32px; display: flex; align-items: center; gap: 12px; }
+    .map-card-icon { font-size: 22px; }
+    .map-card-text { line-height: 1.3; }
+    .map-card-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .map-card-addr { font-size: 12px; color: var(--navy); opacity: .75; }
+
+    /* Office hours */
+    .hours-table { margin-top: 14px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.07); color: rgba(255,255,255,.7); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,.45); }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form-box { padding: 28px 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .lang-cards { grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">TP</div>
+        <div class="logo-text">
+          <div class="logo-name">TENGER PARTNERS</div>
+          <div class="logo-sub" data-en>Attorneys at Law</div>
+          <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="about.html" data-en>About</a><a href="about.html" data-mn>Бидний тухай</a></li>
+          <li><a href="index.html#practice" data-en>Practice Areas</a><a href="index.html#practice" data-mn>Мэргэшлийн чиглэл</a></li>
+          <li><a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a></li>
+          <li><a href="news.html" data-en>Insights</a><a href="news.html" data-mn>Мэдээ & Нийтлэл</a></li>
+          <li><a href="contact.html" class="active" data-en>Contact</a><a href="contact.html" class="active" data-mn>Холбоо барих</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" onclick="setLang('mn')">МН</button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="about.html">About / Бидний тухай</a>
+  <a href="index.html#practice">Practice Areas / Мэргэшлийн чиглэл</a>
+  <a href="team.html">Our Team / Манай баг</a>
+  <a href="news.html">Insights / Мэдээ</a>
+  <a href="contact.html">Contact / Холбоо барих</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">
+        <div class="page-hero-eyebrow-line"></div>
+        <span data-en>Ulaanbaatar · Mongolia</span>
+        <span data-mn>Улаанбаатар · Монгол улс</span>
+      </div>
+      <h1 data-en>Contact Us</h1>
+      <h1 data-mn>Холбоо барих</h1>
+      <p data-en>Our team is ready to assist with your legal needs. Contact us today for an initial consultation.</p>
+      <p data-mn>Манай баг таны хуулийн хэрэгцээг шийдвэрлэхэд бэлэн байна. Анхны зөвлөгөөний хувьд өнөөдөр холбоо бариарай.</p>
+      <div class="breadcrumb">
+        <a href="index.html" data-en>Home</a><a href="index.html" data-mn>Нүүр</a>
+        <span>›</span>
+        <span class="current" data-en>Contact</span>
+        <span class="current" data-mn>Холбоо барих</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-page">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-info reveal">
+        <div class="section-label" data-en>Get in Touch</div>
+        <div class="section-label" data-mn>Холбоо барих</div>
+        <h2 class="section-title light" data-en>Let's discuss your legal needs.</h2>
+        <h2 class="section-title light" data-mn>Таны хуулийн хэрэгцээг хамтдаа ярилцъя.</h2>
+        <p class="section-body light" data-en>Whether you are entering the Mongolian market, navigating a complex transaction, or require specialist advice on Mongolian law — we are here to help.</p>
+        <p class="section-body light" data-mn>Та Монголын зах зээлд нэвтэрч байгаа эсэх, нарийн төвөгтэй гүйлгээ явуулж байгаа эсвэл Монголын хуулийн мэргэжлийн зөвлөгөө шаардлагатай байгаа ч гэсэн — бид туслахад бэлэн.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label" data-en>Office Address</div>
+              <div class="ci-label" data-mn>Оффисын хаяг</div>
+              <div class="ci-value" data-en>Sukhbaatar Square 3, Suite 801<br>Sukhbaatar District, Ulaanbaatar 14200<br>Mongolia</div>
+              <div class="ci-value" data-mn>Сүхбаатарын талбай 3, 801 тоот<br>Сүхбаатар дүүрэг, Улаанбаатар 14200<br>Монгол улс</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label" data-en>Phone</div>
+              <div class="ci-label" data-mn>Утас</div>
+              <div class="ci-value"><a href="tel:+97677118899">+976 7711-8899</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">✉</div>
+            <div>
+              <div class="ci-label" data-en>Email</div>
+              <div class="ci-label" data-mn>Имэйл</div>
+              <div class="ci-value"><a href="mailto:info@tengerpartners.mn">info@tengerpartners.mn</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">🕐</div>
+            <div>
+              <div class="ci-label" data-en>Office Hours</div>
+              <div class="ci-label" data-mn>Ажиллах цаг</div>
+              <div class="hours-table">
+                <div class="hours-row"><span class="hours-day" data-en>Monday – Friday</span><span class="hours-day" data-mn>Даваа – Баасан</span><span>09:00 – 18:00</span></div>
+                <div class="hours-row"><span class="hours-day" data-en>Saturday</span><span class="hours-day" data-mn>Бямба</span><span data-en>10:00 – 14:00 (by appt.)</span><span data-mn>10:00 – 14:00 (урьдчилан)</span></div>
+                <div class="hours-row"><span class="hours-day" data-en>Sunday</span><span class="hours-day" data-mn>Ням</span><span data-en>Closed</span><span data-mn>Амарна</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div style="margin-top:36px;">
+          <div class="ci-label" data-en>Languages We Work In</div>
+          <div class="ci-label" data-mn>Манай ажлын хэлүүд</div>
+          <div class="lang-cards">
+            <div class="lang-card"><div class="lang-flag">🇲🇳</div><div class="lang-name" data-en>Mongolian</div><div class="lang-name" data-mn>Монгол</div></div>
+            <div class="lang-card"><div class="lang-flag">🇬🇧</div><div class="lang-name">English</div></div>
+            <div class="lang-card"><div class="lang-flag">🇷🇺</div><div class="lang-name" data-en>Russian</div><div class="lang-name" data-mn>Орос</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal reveal-delay-2">
+        <div class="contact-form-box">
+          <h3 class="form-title" data-en>Send us a message</h3>
+          <h3 class="form-title" data-mn>Бидэнд мессеж илгээнэ үү</h3>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-en>First Name *</label>
+                <label class="form-label" data-mn>Нэр *</label>
+                <input type="text" class="form-input" placeholder="Bold" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-en>Last Name *</label>
+                <label class="form-label" data-mn>Овог *</label>
+                <input type="text" class="form-input" placeholder="Gantulga" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-en>Email *</label>
+                <label class="form-label" data-mn>Имэйл *</label>
+                <input type="email" class="form-input" placeholder="bold@company.mn" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-en>Phone</label>
+                <label class="form-label" data-mn>Утас</label>
+                <input type="tel" class="form-input" placeholder="+976 ···" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-en>Company / Organization</label>
+              <label class="form-label" data-mn>Компани / Байгууллага</label>
+              <input type="text" class="form-input" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-en>Area of Inquiry *</label>
+              <label class="form-label" data-mn>Хүсэлтийн чиглэл *</label>
+              <select class="form-select" required>
+                <option value="" data-en>— Select practice area —</option>
+                <option value="" data-mn>— Мэргэшлийн чиглэл сонгоно уу —</option>
+                <option data-en>Corporate & Commercial Law</option><option data-mn>Корпорат болон Арилжааны Хууль</option>
+                <option data-en>Mining & Natural Resources</option><option data-mn>Уул Уурхай болон Байгалийн Нөөц</option>
+                <option data-en>Banking & Finance</option><option data-mn>Банк болон Санхүүгийн Хууль</option>
+                <option data-en>Foreign Investment</option><option data-mn>Гадаадын Хөрөнгө Оруулалт</option>
+                <option data-en>Energy & Infrastructure</option><option data-mn>Эрчим Хүч болон Дэд Бүтэц</option>
+                <option data-en>Dispute Resolution</option><option data-mn>Маргаан Шийдвэрлэх</option>
+                <option data-en>Employment & Labor Law</option><option data-mn>Хөдөлмөрийн Хууль</option>
+                <option data-en>Real Estate & Construction</option><option data-mn>Үл Хөдлөх Хөрөнгө болон Барилга</option>
+                <option data-en>Other</option><option data-mn>Бусад</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-en>Briefly describe your matter *</label>
+              <label class="form-label" data-mn>Хэргийн товч тодорхойлолт *</label>
+              <textarea class="form-textarea" placeholder="" required></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="privacyCheck" required />
+              <label for="privacyCheck" data-en>I confirm that I have read and agree to the <a href="#" style="color:var(--gold);">Privacy Policy</a> and consent to Tenger Partners contacting me regarding my enquiry.</label>
+              <label for="privacyCheck" data-mn>Би <a href="#" style="color:var(--gold);">Нууцлалын бодлого</a>-той танилцаж зөвшөөрснөө баталж, Тэнгэр Партнерс миний хүсэлттэй холбогдуулан надтай холбоо барихыг зөвшөөрч байна.</label>
+            </div>
+            <button type="submit" class="btn btn-gold form-submit" data-en>Send Message →</button>
+            <button type="submit" class="btn btn-gold form-submit" data-mn>Мессеж илгээх →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<div class="map-section">
+  <div class="map-overlay">
+    <div class="map-card">
+      <div class="map-card-icon">📍</div>
+      <div class="map-card-text">
+        <div class="map-card-name">TENGER PARTNERS</div>
+        <div class="map-card-addr" data-en>Sukhbaatar Square 3, Suite 801, Ulaanbaatar</div>
+        <div class="map-card-addr" data-mn>Сүхбаатарын талбай 3, 801 тоот, Улаанбаатар</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <div class="logo-mark">TP</div>
+          <div class="logo-text">
+            <div class="logo-name">TENGER PARTNERS</div>
+            <div class="logo-sub" data-en>Attorneys at Law</div>
+            <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+          </div>
+        </div>
+        <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008.</p>
+        <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Practice Areas</div>
+        <div class="footer-col-title" data-mn>Мэргэшлийн чиглэл</div>
+        <div class="footer-links">
+          <a href="index.html#practice" data-en>Corporate & Commercial</a>
+          <a href="index.html#practice" data-mn>Корпорат болон Арилжааны Хууль</a>
+          <a href="index.html#practice" data-en>Mining & Resources</a>
+          <a href="index.html#practice" data-mn>Уул Уурхай ба Нөөц</a>
+          <a href="index.html#practice" data-en>Banking & Finance</a>
+          <a href="index.html#practice" data-mn>Банк ба Санхүү</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>The Firm</div>
+        <div class="footer-col-title" data-mn>Фирм</div>
+        <div class="footer-links">
+          <a href="about.html" data-en>About Us</a><a href="about.html" data-mn>Бидний тухай</a>
+          <a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a>
+          <a href="news.html" data-en>Publications</a><a href="news.html" data-mn>Нийтлэлүүд</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Contact</div>
+        <div class="footer-col-title" data-mn>Холбоо барих</div>
+        <div class="footer-links">
+          <a href="tel:+97677118899">+976 7711-8899</a>
+          <a href="mailto:info@tengerpartners.mn">info@tengerpartners.mn</a>
+        </div>
+        <div style="margin-top:20px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.35);" data-en>Sukhbaatar Square 3, Suite 801<br>Ulaanbaatar 14200, Mongolia</div>
+        <div style="margin-top:20px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.35);" data-mn>Сүхбаатарын талбай 3, 801 тоот<br>Улаанбаатар 14200, Монгол улс</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Tenger Partners LLC. All rights reserved.</span>
+      <span data-mn>© 2026 Тэнгэр Партнерс ХХК. Бүх эрх хуулийн дагуу хамгаалагдсан.</span>
+      <div class="footer-legal">
+        <a href="#" data-en>Privacy Policy</a><a href="#" data-mn>Нууцлалын бодлого</a>
+        <a href="#" data-en>Legal Notice</a><a href="#" data-mn>Хуулийн мэдэгдэл</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

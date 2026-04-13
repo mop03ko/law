@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team — Tenger Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .team-page { padding: 80px 0 120px; background: var(--white); }
+
+    /* Filter */
+    .role-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid var(--gray2); }
+    .role-btn { padding: 8px 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 1.5px solid var(--gray2); background: transparent; color: var(--muted); cursor: pointer; transition: all .2s; }
+    .role-btn.active, .role-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    /* Team grid */
+    .team-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+    .attorney-card {
+      background: var(--cream); overflow: hidden; cursor: pointer;
+      transition: box-shadow .3s; position: relative;
+    }
+    .attorney-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+    .attorney-photo {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--navy); position: relative; overflow: hidden;
+    }
+    .attorney-photo::before { content: ''; position: absolute; inset: 0; opacity: .4; }
+    .p1::before { background: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80') center/cover no-repeat; }
+    .p2::before { background: url('https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80') center/cover no-repeat; }
+    .p3::before { background: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80') center/cover no-repeat; }
+    .p4::before { background: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80') center/cover no-repeat; }
+    .p5::before { background: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80') center/cover no-repeat; }
+    .p6::before { background: url('https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80') center/cover no-repeat; }
+
+    .attorney-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,27,62,.95) 0%, transparent 55%); pointer-events: none; }
+    .attorney-info { padding: 24px; }
+    .attorney-name { font-family: var(--heading); font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .attorney-role { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .attorney-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .attorney-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; padding: 3px 10px; background: rgba(201,168,76,.12); color: var(--gold); border: 1px solid rgba(201,168,76,.25); }
+    .attorney-excerpt { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    /* Full bio modal */
+    .bio-modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.7); align-items: center; justify-content: center; padding: 20px;
+    }
+    .bio-modal.open { display: flex; }
+    .bio-card {
+      background: var(--white); max-width: 760px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      display: grid; grid-template-columns: 260px 1fr;
+      position: relative;
+    }
+    .bio-photo { background: var(--navy); position: relative; overflow: hidden; }
+    .bio-photo::before { content: ''; position: absolute; inset: 0; opacity: .45; }
+    .bio-body { padding: 40px; }
+    .bio-close {
+      position: absolute; top: 16px; right: 16px; z-index: 1;
+      width: 36px; height: 36px; background: rgba(0,0,0,.4);
+      border: none; color: white; cursor: pointer; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bio-name { font-family: var(--heading); font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .bio-role { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .bio-divider { height: 1.5px; background: var(--gray2); margin-bottom: 20px; }
+    .bio-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; margin-top: 20px; }
+    .bio-text { font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .bio-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bio-tag { font-size: 11px; font-weight: 600; padding: 4px 14px; background: var(--cream); color: var(--navy); border: 1.5px solid var(--gray2); }
+    .bio-contact { display: flex; gap: 12px; margin-top: 24px; }
+
+    /* Join CTA */
+    .join-cta { padding: 100px 0; background: var(--navy); text-align: center; }
+    .join-cta .section-label { justify-content: center; }
+    .join-cta .section-label::before { display: none; }
+    .join-cta .section-title { margin: 0 auto; }
+    .join-cta p { margin: 16px auto 36px; }
+
+    @media (max-width: 1024px) { .team-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .team-list { grid-template-columns: 1fr 1fr; }
+      .bio-card { grid-template-columns: 1fr; }
+      .bio-photo { aspect-ratio: 4/3; }
+    }
+    @media (max-width: 480px) { .team-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header id="header" class="scrolled">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">TP</div>
+        <div class="logo-text">
+          <div class="logo-name">TENGER PARTNERS</div>
+          <div class="logo-sub" data-en>Attorneys at Law</div>
+          <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="about.html" data-en>About</a><a href="about.html" data-mn>Бидний тухай</a></li>
+          <li><a href="index.html#practice" data-en>Practice Areas</a><a href="index.html#practice" data-mn>Мэргэшлийн чиглэл</a></li>
+          <li><a href="team.html" class="active" data-en>Our Team</a><a href="team.html" class="active" data-mn>Манай баг</a></li>
+          <li><a href="news.html" data-en>Insights</a><a href="news.html" data-mn>Мэдээ & Нийтлэл</a></li>
+          <li><a href="contact.html" data-en>Contact</a><a href="contact.html" data-mn>Холбоо барих</a></li>
+        </ul>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" onclick="setLang('mn')">МН</button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="about.html">About / Бидний тухай</a>
+  <a href="index.html#practice">Practice Areas / Мэргэшлийн чиглэл</a>
+  <a href="team.html">Our Team / Манай баг</a>
+  <a href="news.html">Insights / Мэдээ</a>
+  <a href="contact.html">Contact / Холбоо барих</a>
+</div>
+
+<!-- Bio Modal -->
+<div class="bio-modal" id="bioModal" onclick="closeBio(event)">
+  <div class="bio-card" id="bioCard">
+    <button class="bio-close" onclick="closeBioBtn()">✕</button>
+    <div class="bio-photo" id="bioPhoto"></div>
+    <div class="bio-body">
+      <div class="bio-name" id="bioName"></div>
+      <div class="bio-role" id="bioRole"></div>
+      <div class="bio-divider"></div>
+      <div class="bio-section-title" data-en>Biography</div>
+      <div class="bio-section-title" data-mn>Намтар</div>
+      <div class="bio-text" id="bioBio"></div>
+      <div class="bio-section-title" data-en>Practice Areas</div>
+      <div class="bio-section-title" data-mn>Мэргэшлийн чиглэл</div>
+      <div class="bio-tags" id="bioTags"></div>
+      <div class="bio-contact">
+        <a href="contact.html" class="btn btn-gold" style="font-size:11px;padding:10px 20px;" data-en>Contact →</a>
+        <a href="contact.html" class="btn btn-gold" style="font-size:11px;padding:10px 20px;" data-mn>Холбоо барих →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-eyebrow">
+        <div class="page-hero-eyebrow-line"></div>
+        <span data-en>18 legal professionals · 3 languages · 16+ years</span>
+        <span data-mn>18 хуулийн мэргэжилтэн · 3 хэл · 16+ жил</span>
+      </div>
+      <h1 data-en>Our Team</h1>
+      <h1 data-mn>Манай мэргэшсэн баг</h1>
+      <p data-en>Exceptional Mongolian and internationally-trained attorneys, united by a shared commitment to excellence and client service.</p>
+      <p data-mn>Шилдэг байдал болон үйлчлүүлэгчдэд үйлчлэх нийтлэг зорилгоор нэгдсэн, мэргэшсэн Монгол болон гадаадад боловсрол эзэмшсэн хуульчид.</p>
+      <div class="breadcrumb">
+        <a href="index.html" data-en>Home</a><a href="index.html" data-mn>Нүүр</a>
+        <span>›</span>
+        <span class="current" data-en>Our Team</span>
+        <span class="current" data-mn>Манай баг</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-page">
+  <div class="container">
+    <div class="role-filter">
+      <button class="role-btn active" onclick="filterTeam('all',this)" data-en>All</button>
+      <button class="role-btn active" onclick="filterTeam('all',this)" data-mn>Бүгд</button>
+      <button class="role-btn" onclick="filterTeam('Partner',this)" data-en>Partners</button>
+      <button class="role-btn" onclick="filterTeam('Partner',this)" data-mn>Түншүүд</button>
+      <button class="role-btn" onclick="filterTeam('Associate',this)" data-en>Associates</button>
+      <button class="role-btn" onclick="filterTeam('Associate',this)" data-mn>Хуульчид</button>
+    </div>
+    <div class="team-list" id="teamList"></div>
+  </div>
+</section>
+
+<!-- Join CTA -->
+<section class="join-cta">
+  <div class="container">
+    <div class="section-label" data-en>Join Our Team</div>
+    <div class="section-label" data-mn>Манай багт нэгдэх</div>
+    <h2 class="section-title light" data-en>We are always looking for exceptional legal talent.</h2>
+    <h2 class="section-title light" data-mn>Бид үргэлж шилдэг хуулийн мэргэжилтнүүдийг хайдаг.</h2>
+    <p class="section-body light" style="margin:16px auto 36px;" data-en>If you are a driven, talented attorney who shares our values and passion for Mongolian law, we'd love to hear from you.</p>
+    <p class="section-body light" style="margin:16px auto 36px;" data-mn>Хэрэв та манай үнэт зүйлс болон Монголын хуульд хандах хандлагыг хуваалцдаг авьяаслаг, хөдөлмөрч хуульч бол бид таны холбоо барихыг хүлээж байна.</p>
+    <a href="contact.html" class="btn btn-gold" data-en>Send Your CV →</a>
+    <a href="contact.html" class="btn btn-gold" data-mn>Анкет илгээх →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <div class="logo-mark">TP</div>
+          <div class="logo-text">
+            <div class="logo-name">TENGER PARTNERS</div>
+            <div class="logo-sub" data-en>Attorneys at Law</div>
+            <div class="logo-sub" data-mn>Хуулийн Фирм</div>
+          </div>
+        </div>
+        <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008.</p>
+        <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Practice Areas</div>
+        <div class="footer-col-title" data-mn>Мэргэшлийн чиглэл</div>
+        <div class="footer-links">
+          <a href="index.html#practice" data-en>Corporate & Commercial</a>
+          <a href="index.html#practice" data-mn>Корпорат болон Арилжааны Хууль</a>
+          <a href="index.html#practice" data-en>Mining & Resources</a>
+          <a href="index.html#practice" data-mn>Уул Уурхай ба Нөөц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>The Firm</div>
+        <div class="footer-col-title" data-mn>Фирм</div>
+        <div class="footer-links">
+          <a href="about.html" data-en>About Us</a><a href="about.html" data-mn>Бидний тухай</a>
+          <a href="team.html" data-en>Our Team</a><a href="team.html" data-mn>Манай баг</a>
+          <a href="news.html" data-en>Publications</a><a href="news.html" data-mn>Нийтлэлүүд</a>
+          <a href="contact.html" data-en>Contact</a><a href="contact.html" data-mn>Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-en>Contact</div>
+        <div class="footer-col-title" data-mn>Холбоо барих</div>
+        <div class="footer-links">
+          <a href="tel:+97677118899">+976 7711-8899</a>
+          <a href="mailto:info@tengerpartners.mn">info@tengerpartners.mn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Tenger Partners LLC. All rights reserved.</span>
+      <span data-mn>© 2026 Тэнгэр Партнерс ХХК. Бүх эрх хуулийн дагуу хамгаалагдсан.</span>
+      <div class="footer-legal">
+        <a href="#" data-en>Privacy Policy</a><a href="#" data-mn>Нууцлалын бодлого</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+const DEFAULT_TEAM = [
+  {
+    id:1, name:'Б. Тэнгэрбаяр', roleEn:'Managing Partner', roleMn:'Удирдах Түнш', type:'Partner',
+    photoClass:'p1',
+    bioEn:'Over 20 years of experience in corporate and M&A law. Recognized in Chambers Asia-Pacific as a leading individual practitioner in Mongolia for 8 consecutive years. Oxford-educated, B. Tengerbayar has led some of Mongolia\'s most significant corporate transactions, including cross-border M&A deals and major foreign investment projects. He is fluent in Mongolian, English, and Russian.',
+    bioMn:'Корпорат болон нийлэх, хуваах (M&A) хуульд 20 гаруй жилийн туршлагатай. Chambers Asia-Pacific-д 8 дараалсан жилд Монголын тэргүүлэх хувь хүний зэрэглэлтэй гэж хүлээн зөвшөөрөгдсөн. Оксфордын их сургуулийн хуулийн факультетийг төгссөн Б. Тэнгэрбаяр Монголын хамгийн томоохон корпорат гүйлгээнүүдийг, тэр дундаа хил дамнасан M&A болон гадаадын томоохон хөрөнгө оруулалтын төслүүдийг удирдан гүйцэтгэсэн. Монгол, Англи, Орос хэлийг чөлөөтэй эзэмшдэг.',
+    tags:['Corporate','M&A','Foreign Investment','JV Agreements']
+  },
+  {
+    id:2, name:'Х. Нарантуяа', roleEn:'Senior Partner', roleMn:'Ахлах Түнш', type:'Partner',
+    photoClass:'p2',
+    bioEn:'Mongolia\'s foremost expert in mining and natural resources law with 18 years of experience advising on major mining transactions across the country. She has advised on licensing, production sharing agreements, and environmental compliance for projects including Oyu Tolgoi, Tavan Tolgoi, and numerous junior mining operations. Recognized by Legal 500 and IFLR1000 as a leading practitioner.',
+    bioMn:'Уул уурхай болон байгалийн нөөцийн хуульд 18 жилийн туршлагатай, Монгол даяар томоохон уурхайн гүйлгээнд зөвлөж ирсэн тэргүүлэх мэргэжилтэн. Оюу Толгой, Таван Толгой болон олон жижиг уурхайн үйл ажиллагааны лицензжуулалт, олборлолтын хуваалцлын гэрээ болон байгаль орчны нийцлийн асуудлаар зөвлөгөө өгсөн. Legal 500 болон IFLR1000-д тэргүүлэх мэргэжилтэн болгон хүлээн зөвшөөрөгдсөн.',
+    tags:['Mining','Natural Resources','Energy','Environmental Law']
+  },
+  {
+    id:3, name:'Д. Энхболд', roleEn:'Partner', roleMn:'Түнш', type:'Partner',
+    photoClass:'p3',
+    bioEn:'Head of the Banking & Finance practice at Tenger Partners. Previously with a leading international law firm in Hong Kong, D. Enkhbold brings a rare combination of Mongolian legal expertise and international capital markets experience. He specializes in project finance, loan documentation, bond issuances, and Bank of Mongolia regulatory matters.',
+    bioMn:'Тэнгэр Партнерсийн Банк ба Санхүүгийн хуулийн практикийн удирдагч Түнш. Урьд нь Хонконг дахь нэр хүндтэй олон улсын хуулийн фирмд ажиллаж байсан Д. Энхболд нь Монголын хуулийн мэдлэг болон олон улсын хөрөнгийн зах зээлийн туршлагын ховор хослолыг авчирдаг. Төслийн санхүүжилт, зээлийн гэрээ баримтжуулалт, бонд гаргалт болон Монголбанкны зохицуулалтын асуудлаар мэргэшсэн.',
+    tags:['Banking','Project Finance','Capital Markets','Fintech']
+  },
+  {
+    id:4, name:'О. Сарантуяа', roleEn:'Senior Associate', roleMn:'Ахлах Хуульч', type:'Associate',
+    photoClass:'p4',
+    bioEn:'Senior Associate specializing in employment law and foreign investment regulation. O. Sarantuya has advised dozens of international companies on their Mongolian market entry, covering work permit applications, employment contracts, and regulatory compliance. She holds an LL.M. from the University of Melbourne.',
+    bioMn:'Хөдөлмөрийн хууль болон гадаадын хөрөнгө оруулалтын зохицуулалтаар мэргэшсэн Ахлах Хуульч. О. Сарантуяа олон улсын олон арван компанийн Монголын зах зээлд нэвтрэхэд нь ажлын зөвшөөрлийн өргөдөл, хөдөлмөрийн гэрээ болон зохицуулалтын нийцлийн хувьд зөвлөж ирсэн. Мельбурны их сургуулийн хуулийн магистр (LL.M.) зэрэгтэй.',
+    tags:['Employment','FDI','Work Permits','Compliance']
+  },
+  {
+    id:5, name:'Б. Батсайхан', roleEn:'Associate', roleMn:'Хуульч', type:'Associate',
+    photoClass:'p5',
+    bioEn:'Associate in the Corporate & Commercial practice. B. Batsaikhan advises on company formation, shareholder agreements, and domestic M&A transactions. A graduate of the National University of Mongolia Law School with additional studies at Seoul National University.',
+    bioMn:'Корпорат ба Арилжааны хуулийн практикийн хуульч. Б. Батсайхан компани байгуулах, хувьцаа эзэмшигчдийн гэрээ болон дотоодын M&A гүйлгээний асуудлаар зөвлөгөө өгдөг. МУИС-ийн Хуулийн факультетийг төгсч, Сеулын үндэсний их сургуульд нэмэлт судалгаа хийсэн.',
+    tags:['Corporate','M&A','Contracts','Shareholders']
+  },
+  {
+    id:6, name:'Н. Анхбаяр', roleEn:'Associate', roleMn:'Хуульч', type:'Associate',
+    photoClass:'p6',
+    bioEn:'Associate specializing in dispute resolution and commercial litigation. N. Ankhbayar has represented clients in Mongolian courts and international arbitration proceedings. Prior to joining Tenger Partners, he worked at the Ministry of Justice of Mongolia.',
+    bioMn:'Маргаан шийдвэрлэх болон арилжааны нэхэмжлэлийн чиглэлээр мэргэшсэн хуульч. Н. Анхбаяр Монголын шүүхэд болон олон улсын арбитражийн ажиллагаанд үйлчлүүлэгчдийг төлөөлж байсан. Тэнгэр Партнерст ажиллахаасаа өмнө Монгол улсын Хууль зүй, дотоод хэргийн яаманд ажиллаж байсан.',
+    tags:['Litigation','Arbitration','Dispute Resolution','Administrative Law']
+  }
+];
+
+let allTeam = [], currentRole = 'all';
+
+function getTeam() {
+  try {
+    const s = localStorage.getItem('tp_team');
+    if (s) return JSON.parse(s);
+  } catch(e){}
+  localStorage.setItem('tp_team', JSON.stringify(DEFAULT_TEAM));
+  return DEFAULT_TEAM;
+}
+
+function renderTeam(list) {
+  const isMn = document.body.classList.contains('mn');
+  const container = document.getElementById('teamList');
+  const photoClasses = ['p1','p2','p3','p4','p5','p6'];
+  container.innerHTML = list.map((m, i) => {
+    const pc = m.photoClass || photoClasses[i % photoClasses.length];
+    const tags = Array.isArray(m.tags) ? m.tags : (m.tags||'').split(',').map(t=>t.trim());
+    return `
+      <div class="attorney-card reveal" onclick="openBio(${m.id})">
+        <div class="attorney-photo ${pc}">
+          <div class="attorney-overlay"></div>
+        </div>
+        <div class="attorney-info">
+          <div class="attorney-name">${m.name}</div>
+          <div class="attorney-role">${isMn ? (m.roleMn||m.roleEn) : m.roleEn}</div>
+          <div class="attorney-tags">${tags.map(t=>`<span class="attorney-tag">${t}</span>`).join('')}</div>
+          <div class="attorney-excerpt">${isMn ? ((m.bioMn||'').substring(0,100)+'…') : ((m.bioEn||'').substring(0,100)+'…')}</div>
+        </div>
+      </div>`;
+  }).join('');
+  document.querySelectorAll('.attorney-card').forEach((el,i) => {
+    setTimeout(()=>el.classList.add('visible'),i*60);
+  });
+}
+
+function filterTeam(role, btn) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = role === 'all' ? allTeam : allTeam.filter(m => m.roleEn.includes(role));
+  renderTeam(filtered);
+}
+
+function openBio(id) {
+  const isMn = document.body.classList.contains('mn');
+  const m = allTeam.find(x=>x.id===id);
+  if(!m) return;
+  const pc = m.photoClass || 'p1';
+  document.getElementById('bioPhoto').className = 'bio-photo ' + pc;
+  document.getElementById('bioName').textContent = m.name;
+  document.getElementById('bioRole').textContent = isMn ? (m.roleMn||m.roleEn) : m.roleEn;
+  document.getElementById('bioBio').textContent = isMn ? (m.bioMn||m.bioEn||'') : (m.bioEn||'');
+  const tags = Array.isArray(m.tags) ? m.tags : (m.tags||'').split(',').map(t=>t.trim());
+  document.getElementById('bioTags').innerHTML = tags.map(t=>`<span class="bio-tag">${t}</span>`).join('');
+  document.getElementById('bioModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBio(e) {
+  if(e.target === document.getElementById('bioModal')) closeBioBtn();
+}
+function closeBioBtn() {
+  document.getElementById('bioModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+allTeam = getTeam();
+renderTeam(allTeam);
+
+const origSetLang = setLang;
+window.setLang = function(lang) {
+  origSetLang(lang);
+  const filtered = currentRole === 'all' ? allTeam : allTeam.filter(m => m.roleEn.includes(currentRole));
+  renderTeam(filtered);
+};
+</script>
+</body>
+</html>
