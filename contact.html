@@ -220,60 +220,61 @@
               <div class="form-group">
                 <label class="form-label" data-en>First Name *</label>
                 <label class="form-label" data-mn>Нэр *</label>
-                <input type="text" class="form-input" placeholder="Bold" required />
+                <input type="text" name="firstName" class="form-input" placeholder="Bold" required maxlength="80" />
               </div>
               <div class="form-group">
                 <label class="form-label" data-en>Last Name *</label>
                 <label class="form-label" data-mn>Овог *</label>
-                <input type="text" class="form-input" placeholder="Gantulga" required />
+                <input type="text" name="lastName" class="form-input" placeholder="Gantulga" required maxlength="80" />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" data-en>Email *</label>
                 <label class="form-label" data-mn>Имэйл *</label>
-                <input type="email" class="form-input" placeholder="bold@company.mn" required />
+                <input type="email" name="email" class="form-input" placeholder="bold@company.mn" required maxlength="150" />
               </div>
               <div class="form-group">
                 <label class="form-label" data-en>Phone</label>
                 <label class="form-label" data-mn>Утас</label>
-                <input type="tel" class="form-input" placeholder="+976 ···" />
+                <input type="tel" name="phone" class="form-input" placeholder="+976 ···" maxlength="30" />
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" data-en>Company / Organization</label>
               <label class="form-label" data-mn>Компани / Байгууллага</label>
-              <input type="text" class="form-input" placeholder="" />
+              <input type="text" name="company" class="form-input" placeholder="" maxlength="120" />
             </div>
             <div class="form-group">
               <label class="form-label" data-en>Area of Inquiry *</label>
               <label class="form-label" data-mn>Хүсэлтийн чиглэл *</label>
-              <select class="form-select" required>
-                <option value="" data-en>— Select practice area —</option>
-                <option value="" data-mn>— Мэргэшлийн чиглэл сонгоно уу —</option>
-                <option data-en>Corporate & Commercial Law</option><option data-mn>Корпорат болон Арилжааны Хууль</option>
-                <option data-en>Mining & Natural Resources</option><option data-mn>Уул Уурхай болон Байгалийн Нөөц</option>
-                <option data-en>Banking & Finance</option><option data-mn>Банк болон Санхүүгийн Хууль</option>
-                <option data-en>Foreign Investment</option><option data-mn>Гадаадын Хөрөнгө Оруулалт</option>
-                <option data-en>Energy & Infrastructure</option><option data-mn>Эрчим Хүч болон Дэд Бүтэц</option>
-                <option data-en>Dispute Resolution</option><option data-mn>Маргаан Шийдвэрлэх</option>
-                <option data-en>Employment & Labor Law</option><option data-mn>Хөдөлмөрийн Хууль</option>
-                <option data-en>Real Estate & Construction</option><option data-mn>Үл Хөдлөх Хөрөнгө болон Барилга</option>
-                <option data-en>Other</option><option data-mn>Бусад</option>
+              <select name="area" class="form-select" id="areaSelect" required>
+                <option value="">—</option>
+                <option value="Corporate & Commercial Law">Corporate &amp; Commercial Law / Корпорат болон Арилжааны Хууль</option>
+                <option value="Mining & Natural Resources">Mining &amp; Natural Resources / Уул Уурхай болон Байгалийн Нөөц</option>
+                <option value="Banking & Finance">Banking &amp; Finance / Банк болон Санхүүгийн Хууль</option>
+                <option value="Foreign Investment">Foreign Investment / Гадаадын Хөрөнгө Оруулалт</option>
+                <option value="Energy & Infrastructure">Energy &amp; Infrastructure / Эрчим Хүч болон Дэд Бүтэц</option>
+                <option value="Dispute Resolution">Dispute Resolution / Маргаан Шийдвэрлэх</option>
+                <option value="Employment & Labor Law">Employment &amp; Labor Law / Хөдөлмөрийн Хууль</option>
+                <option value="Real Estate & Construction">Real Estate &amp; Construction / Үл Хөдлөх Хөрөнгө болон Барилга</option>
+                <option value="Other">Other / Бусад</option>
               </select>
             </div>
             <div class="form-group">
               <label class="form-label" data-en>Briefly describe your matter *</label>
               <label class="form-label" data-mn>Хэргийн товч тодорхойлолт *</label>
-              <textarea class="form-textarea" placeholder="" required></textarea>
+              <textarea name="message" class="form-textarea" placeholder="" required maxlength="2000"></textarea>
             </div>
             <div class="form-check">
               <input type="checkbox" id="privacyCheck" required />
               <label for="privacyCheck" data-en>I confirm that I have read and agree to the <a href="#" style="color:var(--gold);">Privacy Policy</a> and consent to Tenger Partners contacting me regarding my enquiry.</label>
               <label for="privacyCheck" data-mn>Би <a href="#" style="color:var(--gold);">Нууцлалын бодлого</a>-той танилцаж зөвшөөрснөө баталж, Тэнгэр Партнерс миний хүсэлттэй холбогдуулан надтай холбоо барихыг зөвшөөрч байна.</label>
             </div>
-            <button type="submit" class="btn btn-gold form-submit" data-en>Send Message →</button>
-            <button type="submit" class="btn btn-gold form-submit" data-mn>Мессеж илгээх →</button>
+            <button type="submit" class="btn btn-gold form-submit">
+              <span data-en>Send Message →</span>
+              <span data-mn>Мессеж илгээх →</span>
+            </button>
           </form>
         </div>
       </div>
@@ -310,9 +311,9 @@
         <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008.</p>
         <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
         <div class="footer-social">
-          <a class="social-btn" href="#">in</a>
-          <a class="social-btn" href="#">f</a>
-          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" aria-label="Facebook">f</a>
+          <a class="social-btn" href="#" aria-label="Twitter / X">𝕏</a>
         </div>
       </div>
       <div>

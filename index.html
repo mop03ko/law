@@ -1858,8 +1858,10 @@
               <label class="form-label" data-mn>Мессеж</label>
               <textarea class="form-textarea" placeholder="Briefly describe your matter…" required></textarea>
             </div>
-            <button type="submit" class="btn btn-gold form-submit" data-en>Send Message →</button>
-            <button type="submit" class="btn btn-gold form-submit" data-mn>Мессеж илгээх →</button>
+            <button type="submit" class="btn btn-gold form-submit" id="contactSubmitBtn">
+              <span data-en>Send Message →</span>
+              <span data-mn>Мессеж илгээх →</span>
+            </button>
           </form>
         </div>
       </div>
@@ -2004,17 +2006,19 @@
   // ── Form submit ────────────────────────────────────
   function handleSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('[type=submit]');
+    const btn = document.getElementById('contactSubmitBtn');
     const isMn = document.body.classList.contains('mn');
-    btn.textContent = isMn ? 'Илгээж байна…' : 'Sending…';
+    btn.innerHTML = isMn ? 'Илгээж байна…' : 'Sending…';
+    btn.disabled = true;
     setTimeout(() => {
-      btn.textContent = isMn ? '✓ Илгээгдлээ!' : '✓ Message Sent!';
+      btn.innerHTML = isMn ? '✓ Илгээгдлээ!' : '✓ Message Sent!';
       btn.style.background = '#2a7a4f';
       btn.style.color = '#fff';
       setTimeout(() => {
-        btn.textContent = isMn ? 'Мессеж илгээх →' : 'Send Message →';
+        btn.innerHTML = `<span data-en>Send Message →</span><span data-mn>Мессеж илгээх →</span>`;
         btn.style.background = '';
         btn.style.color = '';
+        btn.disabled = false;
         e.target.reset();
       }, 3000);
     }, 1200);

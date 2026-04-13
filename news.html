@@ -240,9 +240,10 @@
       </div>
       <div>
         <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-          <input type="email" class="newsletter-input" id="nlEmail" placeholder="your@company.com" required />
-          <button type="submit" class="newsletter-btn" data-en>Subscribe</button>
-          <button type="submit" class="newsletter-btn" data-mn>Захиалах</button>
+          <input type="email" name="email" class="newsletter-input" id="nlEmail" placeholder="your@company.com" required maxlength="150" />
+          <button type="submit" class="newsletter-btn" id="nlBtn">
+            <span data-en>Subscribe</span><span data-mn>Захиалах</span>
+          </button>
         </form>
         <div id="nlSuccess" style="display:none;color:var(--gold);font-size:13px;margin-top:10px;font-weight:600;"></div>
       </div>
@@ -265,9 +266,9 @@
         <p class="footer-about" data-en>Mongolia's leading independent law firm since 2008.</p>
         <p class="footer-about" data-mn>2008 оноос Монголын тэргүүлэх бие даасан хуулийн фирм.</p>
         <div class="footer-social">
-          <a class="social-btn" href="#">in</a>
-          <a class="social-btn" href="#">f</a>
-          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" aria-label="Facebook">f</a>
+          <a class="social-btn" href="#" aria-label="Twitter / X">𝕏</a>
         </div>
       </div>
       <div>
@@ -401,6 +402,7 @@
     el.style.display = 'block';
     el.textContent = isMn ? '✓ Амжилттай захиалагдлаа!' : '✓ Successfully subscribed!';
     document.getElementById('nlEmail').value = '';
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
   }
 
   // Init

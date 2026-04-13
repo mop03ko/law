@@ -82,14 +82,14 @@ function handleSubmit(e) {
   e.preventDefault();
   const btn = e.target.querySelector('[type=submit]');
   const isMn = document.body.classList.contains('mn');
-  btn.textContent = isMn ? 'Илгээж байна…' : 'Sending…';
+  btn.innerHTML = isMn ? 'Илгээж байна…' : 'Sending…';
   btn.disabled = true;
   setTimeout(() => {
-    btn.textContent = isMn ? '✓ Амжилттай илгээгдлээ!' : '✓ Message Sent!';
+    btn.innerHTML = isMn ? '✓ Амжилттай илгээгдлээ!' : '✓ Message Sent!';
     btn.style.background = '#1e6e46';
     btn.style.color = '#fff';
     setTimeout(() => {
-      btn.textContent = isMn ? 'Мессеж илгээх →' : 'Send Message →';
+      btn.innerHTML = `<span data-en>Send Message →</span><span data-mn>Мессеж илгээх →</span>`;
       btn.style.background = '';
       btn.style.color = '';
       btn.disabled = false;
